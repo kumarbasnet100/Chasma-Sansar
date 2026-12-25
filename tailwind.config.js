@@ -1,5 +1,5 @@
 /** @type {import('tailwindcss').Config} */
-module.exports = {
+export default {
   content: [
     "./src/**/*.{js,jsx,ts,tsx}",
   ],
@@ -11,10 +11,10 @@ module.exports = {
       },
       colors: {
         text: '#1a1a2e',
-        background: '#f8fafc',
-        primary: '#0f172a',
-        secondary: '#1e40af',
-        accent: '#f59e0b',
+        background: '#f4f6f6',
+        primary: '#245953',
+        secondary: '#408e91',
+        accent: '#e49393',
         gradient: {
           start: '#667eea',
           middle: '#764ba2',

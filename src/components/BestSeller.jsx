@@ -3,6 +3,7 @@ import Cards from "./Cards";
 import { DataContext } from "../context/DataContext";
 import { useContext } from "react";
 import { Link } from "react-router-dom";
+import { Search } from "lucide-react";
 
 function BestSeller() {
   const { products } = useContext(DataContext);
@@ -26,10 +27,11 @@ function BestSeller() {
           Odyssey is an immersive exploration into the multifaceted world of
           eyewear.
         </p>
-        <Link to="/products">
-          <button className="btn-gradient text-white font-semibold py-3 px-6 w-40 mt-3 rounded-xl flex items-center shadow-lg hover:shadow-glow transition-all duration-300">
-            <i className="fas fa-search mr-2"></i> Show Products
-          </button>
+        <Link
+          to="/products"
+          className="btn-gradient text-white font-semibold py-3 px-6 mt-3 rounded-xl flex items-center gap-2 whitespace-nowrap shadow-lg hover:shadow-glow transition-all duration-300"
+        >
+          <Search size={18} /> Show Products
         </Link>
       </div>
       <div className="flex flex-row flex-wrap justify-between gap-y-14 mt-20">

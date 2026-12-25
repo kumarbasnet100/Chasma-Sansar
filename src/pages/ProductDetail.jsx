@@ -3,11 +3,13 @@ import { useParams } from "react-router-dom";
 import { Heart, ShoppingCart, Star, Check, Minus, Plus } from "lucide-react";
 import { DataContext } from "../context/DataContext";
 import { useCart } from "../context/CartContext";
+import { useFavorites } from "../context/FavoritesContext";
 
 const ProductDetail = () => {
   const { id } = useParams();
-  const { products } = useContext(DataContext);
+  const { products, loading, error } = useContext(DataContext);
   const { addToCart } = useCart();
+  const { isFavorite, toggleFavorite } = useFavorites();
 
   const [selectedColor, setSelectedColor] = useState("");
   const [selectedSize, setSelectedSize] = useState("");
@@ -51,30 +53,25 @@ const ProductDetail = () => {
       return;
     }
 
-    const productToAdd = {
-      ...product,
-      selectedColor,
-      selectedSize,
-      quantity,
-    };
-
-    addToCart(productToAdd);
+    addToCart(product, selectedColor, selectedSize, quantity);
   };
 
   // Handle Wishlist Toggle
   const handleWishlistToggle = () => {
-    if (isInWishlist(product.id)) {
-      removeFromWishlist(product.id);
-    } else {
-      addToWishlist(product);
-    }
+    toggleFavorite(product.id);
   };
 
   // Render loading or not found state
   if (!product) {
     return (
       <div className="min-h-screen flex items-center justify-center">
-        <p className="text-2xl text-gray-600">Product not found</p>
+        <p className="text-2xl text-gray-600">
+          {loading
+            ? "Loading..."
+            : error
+            ? "Couldn't load this product. Please refresh."
+            : "Product not found"}
+        </p>
       </div>
     );
   }
@@ -108,9 +105,18 @@ const ProductDetail = () => {
             {/* Wishlist Button */}
             <button
               onClick={handleWishlistToggle}
+              aria-label={
+                isFavorite(product.id)
+                  ? "Remove from favorites"
+                  : "Add to favorites"
+              }
               className="absolute top-4 right-4 bg-white p-2 rounded-full shadow-md"
             >
-              <Heart />
+              <Heart
+                className={
+                  isFavorite(product.id) ? "fill-red-500 text-red-500" : ""
+                }
+              />
             </button>
           </div>
 

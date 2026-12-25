@@ -1,5 +1,7 @@
 import { BsCart3, BsWhatsapp } from "react-icons/bs";
 import React, { useState } from "react";
+import { Heart } from "lucide-react";
+import { useFavorites } from "../context/FavoritesContext";
 import { Link } from "react-router-dom";
 import { Divide as Hamburger } from "hamburger-react";
 import {
@@ -8,13 +10,14 @@ import {
   SignInButton,
   UserButton,
 } from "@clerk/clerk-react";
-import MovingTextBar from "./MovingTextBar ";
+import MovingTextBar from "./MovingTextBar";
 import StyleInjector from "./StylesInjector";
 import { useCart } from "../context/CartContext";
 
 const Navbar = () => {
   const { getCartItemsCount } = useCart();
   const cartCount = getCartItemsCount();
+  const { favoriteIds } = useFavorites();
   const [isOpen, setOpen] = useState(false);
 
   return (
@@ -48,16 +51,32 @@ const Navbar = () => {
                 <BsWhatsapp className="h-7 w-7" />
               </a>
 
+              {/* Favorites Icon */}
+              <Link
+                to="/favorites"
+                aria-label="Favorites"
+                className="relative p-2 text-gray-700 hover:text-red-500 transition-colors duration-200"
+              >
+                <Heart className="h-7 w-7" />
+                {favoriteIds.length > 0 && (
+                  <span className="absolute top-0 right-0 px-2 py-1 text-xs font-bold leading-none text-white bg-red-500 rounded-full">
+                    {favoriteIds.length}
+                  </span>
+                )}
+              </Link>
+
               {/* Cart Icon */}
-              <Link to="/cart">
-                <button className="relative p-2 text-gray-700 hover:text-brand-600 transition-colors duration-200">
+              <Link
+                to="/cart"
+                aria-label="Cart"
+                className="relative p-2 text-gray-700 hover:text-brand-600 transition-colors duration-200"
+              >
                   <BsCart3 className="h-7 w-7" />
                   {cartCount > 0 && (
                     <span className="absolute top-0 right-0 inline-flex items-center justify-center px-2 py-1 text-xs font-bold leading-none text-white transform translate-x-1/2 -translate-y-1/2 bg-gradient-secondary rounded-full animate-pulse-glow">
                       {cartCount}
                     </span>
                   )}
-                </button>
               </Link>
 
               <SignedOut>
@@ -77,9 +96,10 @@ const Navbar = () => {
 
       {/* Overlay */}
       <div
-        className={`fixed inset-0 bg-black bg-opacity-50 transition-opacity duration-300 ease-in-out md:hidden ${
+        className={`fixed inset-0 z-40 bg-black bg-opacity-50 transition-opacity duration-300 ease-in-out ${
           isOpen ? "opacity-100" : "opacity-0 pointer-events-none"
         }`}
+        onClick={() => setOpen(false)}
       />
 
       {/* Mobile Sidebar */}
@@ -127,6 +147,19 @@ const Navbar = () => {
               {" "}
               Cart{" "}
             </Link>
+            <Link
+              to="/favorites"
+              className="block text-gray-600 hover:text-brand-600 hover:bg-gradient-to-r hover:from-brand-50 hover:to-brand-100 px-4 py-3 rounded-xl text-base font-medium transition-all duration-200"
+            >
+              Favorites
+            </Link>
+            <SignedOut>
+              <SignInButton>
+                <button className="btn-gradient sm:hidden w-full text-white px-4 py-3 rounded-xl">
+                  Sign In
+                </button>
+              </SignInButton>
+            </SignedOut>
             <a
               href="https://wa.me/9779821652909"
               target="_blank"

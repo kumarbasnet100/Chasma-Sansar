@@ -6,11 +6,11 @@ import { Link } from "react-router-dom";
 const Cart = () => {
   const { cart, removeFromCart, updateQuantity, getCartTotal } = useCart();
 
-  const handleUpdateQuantity = (id, selectedColor, newQuantity) => {
+  const handleUpdateQuantity = (id, selectedColor, selectedSize, newQuantity) => {
     if (newQuantity < 1) {
-      removeFromCart(id, selectedColor);
+      removeFromCart(id, selectedColor, selectedSize);
     } else {
-      updateQuantity(id, selectedColor, newQuantity);
+      updateQuantity(id, selectedColor, selectedSize, newQuantity);
     }
   };
 
@@ -49,7 +49,7 @@ const Cart = () => {
           ) : (
             cart.map((item) => (
               <div
-                key={`${item.id}-${item.selectedColor}`}
+                key={`${item.id}-${item.selectedColor}-${item.selectedSize}`}
                 className="flex flex-col md:flex-row items-center bg-white shadow-lg rounded-2xl p-6 hover:shadow-xl transition-all duration-300 hover:-translate-y-1 border border-gray-100 hover:border-brand-200"
               >
                 <img
@@ -64,6 +64,9 @@ const Cart = () => {
                     <p className="text-sm text-gray-500 capitalize">
                       Color: {item.selectedColor}
                     </p>
+                    <p className="text-sm text-gray-500">
+                      Size: {item.selectedSize}
+                    </p>
                   </div>
                 </div>
                 <div className="flex items-center space-x-4 mt-4 md:mt-0">
@@ -73,6 +76,7 @@ const Cart = () => {
                         handleUpdateQuantity(
                           item.id,
                           item.selectedColor,
+                          item.selectedSize,
                           item.quantity - 1
                         )
                       }
@@ -86,6 +90,7 @@ const Cart = () => {
                         handleUpdateQuantity(
                           item.id,
                           item.selectedColor,
+                          item.selectedSize,
                           item.quantity + 1
                         )
                       }
@@ -95,7 +100,13 @@ const Cart = () => {
                     </button>
                   </div>
                   <button
-                    onClick={() => removeFromCart(item.id, item.selectedColor)}
+                    onClick={() =>
+                      removeFromCart(
+                        item.id,
+                        item.selectedColor,
+                        item.selectedSize
+                      )
+                    }
                     className="text-red-500 hover:text-red-600 hover:bg-red-50 p-2 rounded-lg transition-all duration-200"
                   >
                     <Trash2 />
@@ -106,10 +117,11 @@ const Cart = () => {
           )}
           {cart.length > 0 && (
             <div className="text-right">
-              <Link to="/checkout">
-                <button className="btn-gradient text-white px-8 py-3 rounded-xl shadow-lg hover:shadow-glow transition-all duration-300">
-                  Proceed to Checkout
-                </button>
+              <Link
+                to="/checkout"
+                className="inline-block btn-gradient text-white px-8 py-3 rounded-xl shadow-lg hover:shadow-glow transition-all duration-300"
+              >
+                Proceed to Checkout
               </Link>
             </div>
           )}

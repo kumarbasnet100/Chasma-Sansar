@@ -1,5 +1,6 @@
 import React from "react";
 import { Link } from "react-router-dom";
+import { ArrowRight } from "lucide-react";
 
 const images = [
   "/placeholder.svg?height=384&width=256&text=Image%201",
@@ -23,16 +24,18 @@ function Hero() {
             More than 100 types of assortment
           </p>
           <div className="mt-8 flex items-center">
-            <Link to="/products">
-              <button className="bg-primary border-2 border-primary hover:border-2 hover:border-primary hover:bg-transparent hover:text-primary transition-all delay-100 font-medium text-white text-xs sm:text-base px-6 py-3 rounded-lg mr-4 shadow-lg">
-                Start Shopping
-              </button>
+            <Link
+              to="/products"
+              className="bg-primary border-2 border-primary hover:bg-transparent hover:text-primary transition-all delay-100 font-medium text-white text-xs sm:text-base px-6 py-3 rounded-lg mr-4 shadow-lg"
+            >
+              Start Shopping
             </Link>
-            <Link to="/products">
-              <button className="flex items-center font-medium text-gray-900 hover:border-2  hover:bg-primary hover:text-white transition-all delay-100 text-xs sm:text-base px-6 py-3 rounded-lg border-2 border-primary shadow-lg">
-                Explore More
-                <i className="fas fa-arrow-right ml-2"></i>
-              </button>
+            <Link
+              to="/products"
+              className="flex items-center gap-2 font-medium text-gray-900 hover:bg-primary hover:text-white transition-all delay-100 text-xs sm:text-base px-6 py-3 rounded-lg border-2 border-primary shadow-lg"
+            >
+              Explore More
+              <ArrowRight size={16} />
             </Link>
           </div>
         </div>
